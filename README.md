@@ -2,7 +2,7 @@
 
 [简体中文](#简体中文) · [English](#english)
 
-![Pomodoro Island](docs/screenshot.png)
+![Pomodoro Island](docs/screenshot.png?v=2)
 
 ---
 
