@@ -9,6 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using Drawing = System.Drawing;
@@ -586,6 +587,45 @@ namespace PomodoroIsland
             catch { }
         }
 
+        public void RenderPreview(string path)
+        {
+            var root = Content as Grid;
+            if (root == null) return;
+
+            root.Width = Width;
+            root.Height = Height;
+            root.HorizontalAlignment = HorizontalAlignment.Center;
+            root.VerticalAlignment = VerticalAlignment.Center;
+
+            var canvas = new Grid();
+            canvas.Width = 240;
+            canvas.Height = 64;
+            var bg = new LinearGradientBrush();
+            bg.StartPoint = new Point(0, 0);
+            bg.EndPoint = new Point(1, 1);
+            bg.GradientStops.Add(new GradientStop(Color.FromRgb(0xF7, 0xF7, 0xFA), 0));
+            bg.GradientStops.Add(new GradientStop(Color.FromRgb(0xE4, 0xE4, 0xEC), 1));
+            canvas.Background = bg;
+            Content = null;
+            canvas.Children.Add(root);
+
+            _phase = Phase.Focus;
+            _running = true;
+            _remaining = TimeSpan.FromSeconds(25 * 60 - 187);
+
+            canvas.Measure(new Size(240, 64));
+            canvas.Arrange(new Rect(0, 0, 240, 64));
+            UpdateUi();
+            canvas.UpdateLayout();
+
+            double scale = 3;
+            var bmp = new RenderTargetBitmap((int)(240 * scale), (int)(64 * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
+            bmp.Render(canvas);
+            var enc = new PngBitmapEncoder();
+            enc.Frames.Add(BitmapFrame.Create(bmp));
+            using (var fs = File.Create(path)) enc.Save(fs);
+        }
+
         private void ExitApp()
         {
             try
@@ -750,8 +790,14 @@ namespace PomodoroIsland
     internal static class Program
     {
         [STAThread]
-        private static void Main()
+        private static void Main(string[] args)
         {
+            if (args != null && args.Length >= 2 && args[0] == "--shot")
+            {
+                var win = new IslandWindow();
+                win.RenderPreview(args[1]);
+                return;
+            }
             var app = new Application();
             app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             app.Run(new IslandWindow());
