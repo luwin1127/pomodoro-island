@@ -8,6 +8,8 @@
 
 ## 简体中文
 
+> **下载 / Download**：在 [Releases](https://github.com/luwin1127/pomodoro-island/releases) 下载 `PomodoroIsland.exe`，双击即用。
+
 一个常驻屏幕顶部的小番茄钟，样式参考 [浮屿 Fuyu](https://github.com/TixXin/Fuyu) 的岛收起条：黑色圆角胶囊、状态圆点、实时倒计时。体积 23 KB，内存约 100 MB，不装任何运行时。
 
 ### 功能
@@ -59,6 +61,8 @@ MIT
 ---
 
 ## English
+
+> **Download**: grab `PomodoroIsland.exe` from [Releases](https://github.com/luwin1127/pomodoro-island/releases/latest).
 
 A tiny always-on-top pomodoro timer for Windows, styled after the collapsed bar of [Fuyu](https://github.com/TixXin/Fuyu): a black rounded capsule with a status dot and a live countdown. 23 KB, about 100 MB of RAM, no runtime to install.
 
